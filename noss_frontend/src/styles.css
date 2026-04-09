@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: Rubik;
+  font-style: normal;
+  font-weight: 400;
+  src: url('../src/assets/fonts/Rubik-Regular.ttf');
+}
+
+@font-face {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: 400 700;
+  src:
+    url('../src/assets/fonts/Lato-Regular.ttf'),
+    url('../src/assets/fonts/Lato-Bold.ttf');
+}
+
+@theme {
+  --text-display-g: clamp(2.2rem, 1.5rem + 2vw, 3.563rem);
+  --text-display-m: clamp(1.9rem, 1.3rem + 1.6vw, 2.813rem);
+  --text-display-p: clamp(1.6rem, 1.1rem + 1.2vw, 2.25rem);
+
+  --text-header-g: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  --text-header-m: clamp(1.3rem, 1rem + 0.8vw, 1.75rem);
+  --text-header-p: clamp(1.1rem, 0.9rem + 0.6vw, 1.5rem);
+
+  --text-title-g: clamp(1.1rem, 0.95rem + 0.5vw, 1.375rem);
+  --text-title-m: clamp(0.95rem, 0.85rem + 0.4vw, 1rem);
+  --text-title-p: clamp(0.8rem, 0.7rem + 0.3vw, 0.75rem);
+
+  --text-body-g: clamp(0.9rem, 0.85rem + 0.3vw, 1rem);
+  --text-body-m: clamp(0.8rem, 0.75rem + 0.25vw, 0.875rem);
+  --text-body-p: clamp(0.7rem, 0.65rem + 0.2vw, 0.75rem);
+
+  --text-label-g: clamp(0.8rem, 0.75rem + 0.25vw, 0.875rem);
+  --text-label-m: clamp(0.7rem, 0.65rem + 0.2vw, 0.75rem);
+  --text-label-p: clamp(0.65rem, 0.6rem + 0.15vw, 0.688rem);
+
+  --font-lato: Lato, sans-serif;
+  --font-rubik: Rubik, sans-serif;
+
+  --color-neutral-1100: var(--neutral-1100);
+  --color-neutral-1000: var(--neutral-1000);
+  --color-neutral-950: var(--neutral-950);
+  --color-neutral-900: var(--neutral-900);
+  --color-neutral-800: var(--neutral-800);
+  --color-neutral-700: var(--neutral-700);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-50: var(--neutral-50);
+
+  --color-gradient-gray: var(--gradient-gray);
+}
+
+:root {
+  --color-neutral-1100: #f5f4f4;
+  --color-neutral-1000: #e2dfdf;
+  --color-neutral-950: #cecaca;
+  --color-neutral-900: #d1cccc;
+  --color-neutral-800: #bdb7b7;
+  --color-neutral-700: #a9a1a1;
+  --color-neutral-600: #958b8b;
+  --color-neutral-500: #807676;
+  --color-neutral-400: #6b6262;
+  --color-neutral-300: #554d4d;
+  --color-neutral-200: #3f3a3a;
+  --color-neutral-100: #292626;
+  --color-neutral-50: #0f0e0e;
+
+  --color-gradient-gray: linear-gradient(
+    88.12deg,
+    rgba(255, 255, 255, 0.3) 7.52%,
+    rgba(127, 118, 118, 0.2) 64.7%,
+    rgba(127, 118, 118, 0.5) 95.11%
+  );
+}
+
+.dark {
+  --color-neutral-1100: #0f0e0e;
+  --color-neutral-1000: #151414;
+  --color-neutral-950: #2a2727;
+  --color-neutral-900: #403b3b;
+  --color-neutral-800: #554e4f;
+  --color-neutral-700: #6a6262;
+  --color-neutral-600: #7f7676;
+  --color-neutral-500: #938a8b;
+  --color-neutral-400: #a7a0a0;
+  --color-neutral-300: #bab5b5;
+  --color-neutral-200: #cecaca;
+  --color-neutral-100: #e2dfdf;
+  --color-neutral-50: #f5f4f4;
+
+  --color-gradient-gray: linear-gradient(
+    88.12deg,
+    rgba(153, 153, 153, 0.09) 7.52%,
+    rgba(220, 220, 220, 0.09) 64.7%,
+    rgba(255, 255, 255, 0.09) 95.11%
+  );
+}
+
+
+.dark body {
+  background-image: url(assets/images/background.svg);
+}
+
+@layer components {
+  .bg-custom-gradient {
+    background: var(--color-gradient-gray);
+  }
+}
+
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 1366px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-neutral-1100);
+  background-image: url(assets/images/background_white.svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 2000px) {
+  body {
+    background-size: auto;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 9999px;
+}
